@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página Web - Álvaro Pichiyá</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">Pichi 🤠</div>
+    <ul class="nav-links">
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#habilidades">Habilidades</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#contacto">Contáctame</a></li>
+    </ul>
+  </nav>
+
+  <!-- HEADER -->
+  <header class="encabezado">
+    <div class="encabezado-content fade-in">
+      <h1>Hola, soy <span>Álvaro</span></h1>
+      <p>Soy un joven apasionado por el mundo tecnológico e informático, con el objetivo de crear soluciones digitales que impacten de manera positiva.</p>
+      <a href="#sobre-mi" class="btn">¡¡Conóceme más!!</a>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main>
+    <!-- SOBRE MÍ -->
+    <section id="sobre-mi" class="sobre-mi fade-in">
+      <h2>Sobre mí</h2>
+      <p>Mi nombre es <strong>Álvaro Rodrigo Pichiyá Figueroa</strong>, tengo 16 años y mi meta es convertirme en un buen programador.</p>
+      <p>Actualmente estudio informática y mi objetivo es aprender y desarrollar software para implementaciones futuras.</p>
+    </section>
+
+    <!-- HABILIDADES -->
+    <section id="habilidades" class="habilidades fade-in">
+      <h2>Mis Habilidades</h2>
+      <div class="habilidades-lista">
+        <div class="habilidad">🖥 Programación en C#, C++ y Python</div>
+        <div class="habilidad">🤔 Análisis y modelado de bases de datos</div>
+        <div class="habilidad">📕 Aprendizaje rápido y autodidacta</div>
+        <div class="habilidad">😎 Desarrollo Web con HTML, CSS, JavaScript</div>
+        <div class="habilidad">🔒 Seguridad informática básica</div>
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="proyectos" class="proyectos fade-in">
+      <h2>Proyectos</h2>
+      <div class="proyectos-grid">
+        <div class="proyecto">💻 <strong>Página Web Personal</strong><br>Portafolio en el que muestro mis habilidades y proyectos.</div>
+        <div class="proyecto">👨 <strong>Sistema de Login</strong><br>Autenticación de usuarios con base de datos MySQL y C#.</div>
+        <div class="proyecto">🕹 <strong>Desarrollo de juegos en Unity</strong><br>Mini-juegos desarrollados en Unity con el fin de entretenimiento.</div>
+        <div class="proyecto">🤔 <strong>Consultas SQL</strong><br>Plataforma para ejecutar consultas dinámicas en MySQL.</div>
+        <div class="proyecto">🧩 <strong>CRUD C# + MySQL</strong><br>Aplicación de inventario con creación, lectura, actualización y eliminación de registros.</div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="contacto fade-in">
+      <h2>Mi Contacto</h2>
+      <p>Si deseas trabajar conmigo o tienes alguna consulta, no dudes en escribirme:</p>
+      <p>📧 <a href="mailto:mirey5961@gmail.com">mirey5961@gmail.com</a></p>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Álvaro Rodrigo Pichiyá Figueroa | Desarrollador Web & Programador</p>
+  </footer>
+
+  <!-- SCRIPT para animaciones y navbar -->
+  <script>
+    // Animaciones fade-in
+    const faders = document.querySelectorAll('.fade-in');
+    const aparecer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    faders.forEach(fade => {
+      aparecer.observe(fade);
+    });
+
+    // Navbar que se oculta al bajar y aparece al subir
+    let lastScroll = 0;
+    const navbar = document.querySelector(".navbar");
+
+    window.addEventListener("scroll", () => {
+      let currentScroll = window.pageYOffset;
+
+      if (currentScroll > lastScroll) {
+        navbar.style.top = "-80px"; // se oculta
+      } else {
+        navbar.style.top = "0"; // aparece
+      }
+
+      lastScroll = currentScroll;
+    });
+  </script>
+
+</body>
+</html>

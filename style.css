@@ -1,0 +1,282 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap');
+
+/* GLOBAL */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* ✅ Ajuste para que los títulos no queden tapados al hacer scroll */
+html {
+  scroll-padding-top: 90px; /* igual o un poco más alto que la navbar */
+}
+
+/* Ajuste para que el contenido no quede tapado */
+body {
+  padding-top: 70px; /* igual a la altura de la navbar */
+}
+
+/* NAVBAR */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: #1f1f3d;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  z-index: 1000;
+  backdrop-filter: blur(8px);
+  transition: top 0.3s ease-in-out; /* para animación de ocultar/mostrar */
+}
+
+.navbar .logo {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #ff2e63;
+}
+
+.navbar ul {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+
+.navbar ul li a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.navbar ul li a:hover {
+  color: #ff2e63;
+}
+
+/* HEADER */
+.encabezado {
+  background: linear-gradient(135deg, #533483, #ff2e63);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-top: 60px;
+}
+
+.encabezado-content {
+  background: rgba(0, 0, 0, 0.4);
+  padding: 40px;
+  border-radius: 20px;
+}
+
+.encabezado h1 {
+  font-size: 3rem;
+  margin: 20px 0;
+}
+
+.encabezado h1 span {
+  color: #ffde59;
+}
+
+.encabezado p {
+  opacity: 0.9;
+  margin-bottom: 20px;
+}
+
+/* BUTTON */
+.btn {
+  display: inline-block;
+  padding: 12px 25px;
+  background: #ffde59;
+  color: #222;
+  border-radius: 30px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #ffd633;
+  transform: scale(1.05);
+}
+
+/* SECCIONES */
+section {
+  padding: 80px 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+section h2 {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+section h2::after {
+  content: "";
+  width: 60px;
+  height: 4px;
+  background: #ff2e63;
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* SOBRE MI */
+.sobre-mi p {
+  text-align: center;
+  font-size: 1.2rem;
+}
+
+/* HABILIDADES */
+.habilidades-lista {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.habilidad {
+  background: gray;
+  padding: 15px 25px;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.habilidad:hover {
+  background: #533483;
+  transform: translateY(-5px);
+}
+
+/* PROYECTOS */
+.proyectos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.proyecto {
+  background: gray;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.proyecto:hover {
+  background: #533483;
+  transform: translateY(-5px);
+}
+
+/* CONTACTO */
+.contacto p {
+  text-align: center;
+  font-size: 1.2rem;
+}
+
+.contacto a {
+  color: #ff2e63;
+  text-decoration: none;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  background: #1f1f3d;
+  color: white;
+  font-size: 0.9rem;
+}
+
+/* ANIMACIONES */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MEDIA QUERIES - RESPONSIVE */
+
+/* Móviles pequeños */
+@media (max-width: 480px) {
+  .navbar {
+    flex-direction: column;
+    padding: 15px;
+  }
+
+  .navbar ul {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .encabezado h1 {
+    font-size: 2rem;
+  }
+
+  .encabezado-content {
+    padding: 20px;
+  }
+
+  .btn {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+
+  section h2 {
+    font-size: 2rem;
+  }
+
+  .sobre-mi p,
+  .contacto p {
+    font-size: 1rem;
+  }
+}
+
+/* Tablets */
+@media (min-width: 481px) and (max-width: 768px) {
+  .navbar {
+    padding: 15px 20px;
+  }
+
+  .encabezado h1 {
+    font-size: 2.5rem;
+  }
+
+  section h2 {
+    font-size: 2.2rem;
+  }
+
+  .habilidad {
+    padding: 12px 20px;
+  }
+
+  .proyecto {
+    padding: 20px;
+  }
+}
+
+/* Laptops y PCs */
+@media (min-width: 769px) and (max-width: 1200px) {
+  .encabezado h1 {
+    font-size: 2.8rem;
+  }
+
+  section h2 {
+    font-size: 2.4rem;
+  }
+}
